@@ -1,0 +1,77 @@
+
+//buildscript {
+//    repositories {
+//        mavenCentral()
+//    }
+//    dependencies {
+//        classpath 'net.serenity-bdd:serenity-gradle-plugin:4.2.17'
+//    }
+//}
+
+plugins {
+    id 'java'
+}
+
+group = 'com.esteban'
+version = '1.0-SNAPSHOT'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+repositories {
+    maven {
+        url 'https://repo.maven.apache.org/maven2'
+    }
+}
+
+ext {
+    serenityVersion = '4.2.17'
+    junitVersion = '5.9.3'
+}
+
+dependencies {
+    implementation "net.serenity-bdd:serenity-core:${serenityVersion}"
+    implementation "net.serenity-bdd:serenity-screenplay:${serenityVersion}"
+    implementation "org.seleniumhq.selenium:selenium-java:4.14.0"
+    // Serenity Screenplay WebDriver
+    implementation 'net.serenity-bdd:serenity-screenplay-webdriver:4.2.17'
+    implementation "net.serenity-bdd:serenity-cucumber:4.2.17"
+
+    testImplementation "org.junit.jupiter:junit-jupiter-api:${junitVersion}"
+    testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine:${junitVersion}"
+    testImplementation "org.assertj:assertj-core:3.24.2"
+    testImplementation 'junit:junit:4.13.2'
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testImplementation 'io.cucumber:cucumber-java:7.15.0'
+    testImplementation 'io.cucumber:cucumber-junit-platform-engine:7.15.0'
+
+
+//    testImplementation 'net.serenity-bdd:serenity-core:4.2.17'
+//    testImplementation 'net.serenity-bdd:serenity-junit:4.2.17'
+//    testImplementation 'net.serenity-bdd:serenity-cucumber:4.2.17'
+//    testImplementation 'net.serenity-bdd:serenity-screenplay:4.2.17'
+//    testImplementation 'net.serenity-bdd:serenity-screenplay-webdriver:4.2.17'
+//    testImplementation 'io.cucumber:cucumber-java:7.15.0'
+//    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.9.3
+
+
+}
+
+//serenity {
+//    testRoot = "tests"
+//    requirementsBaseDir = "src/test/resources/features"
+//    reports = ["single-page-html"]
+//}
+
+test {
+    useJUnitPlatform()
+    systemProperty "cucumber.filter.tags", System.getProperty("tags", "")
+}
+
+tasks.withType(Test) {
+    systemProperties System.getProperties()
+    maxParallelForks = Runtime.runtime.availableProcessors()
+}
